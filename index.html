@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ReelScript AI — create engaging Instagram Reel scripts, hooks, captions and hashtags.">
+  <title>ReelScript AI — Create better Reels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">R<span>✦</span></span><span>ReelScript<span class="brand-ai">AI</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <a class="nav-item active" href="#studio"><span class="nav-icon">✳</span> Script Studio</a>
+        <a class="nav-item" href="#ideas"><span class="nav-icon">◇</span> Reel Ideas</a>
+        <a class="nav-item" href="#saved"><span class="nav-icon">▱</span> Saved Scripts</a>
+      </nav>
+      <div class="sidebar-card">
+        <div class="sparkle">✦</div>
+        <strong>Your next viral idea<br>starts here.</strong>
+        <p>Turn a simple topic into a Reel worth watching.</p>
+        <a href="#studio">Create a script <span>↗</span></a>
+      </div>
+      <div class="sidebar-bottom auth-sidebar" id="authSidebar">
+        <div class="avatar" id="userAvatar">R</div><div class="auth-sidebar-info"><strong id="accountName">Guest workspace</strong><small id="accountState">Sign in to sync scripts</small></div>
+        <button class="auth-small-btn" id="sidebarAuthBtn" type="button">Login</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b>Script Studio</b></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="demo-label" id="appStatus">GEMINI AI</span><button class="account-btn" id="accountBtn" type="button">Login / Sign up</button><button class="icon-btn" id="themeBtn" title="Toggle theme">☼</button></div>
+      </header>
+
+      <section class="hero" id="studio">
+        <div class="hero-copy">
+          <div class="eyebrow"><span>✦</span> YOUR CREATIVE SIDEKICK</div>
+          <h1>Make every second<br> <em>scroll-stopping.</em></h1>
+          <p>From a rough idea to a ready-to-record Reel. Create scripts, hooks, captions and hashtags in one place.</p>
+          <div class="hero-meta"><span>✧ Made for creators</span><span>◷ 30-second workflow</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="reel-card"><div class="reel-top"><span>● REC</span><span>00:27</span></div><div class="reel-play">▶</div><div class="reel-lines"><i></i><i></i><i></i></div><div class="reel-bottom">YOUR NEXT BIG IDEA</div></div>
+          <div class="float-chip chip-one">✦ Hook ready</div><div class="float-chip chip-two">#creatorlife</div>
+        </div>
+      </section>
+
+
+      <section class="platform-showcase" aria-label="Choose your content platform">
+        <div class="platform-showcase-copy">
+          <div class="eyebrow">ONE STUDIO · TWO BIG PLATFORMS</div>
+          <h2>Create for the <em>platform you love.</em></h2>
+          <p>Choose where your next short video will live. Your script settings will update automatically.</p>
+        </div>
+        <div class="platform-cards">
+          <button class="platform-card instagram-card selected" type="button" data-platform="Instagram Reels">
+            <span class="platform-art instagram-art"><img src="assets/instagram.svg" alt="Instagram logo"></span>
+            <span class="platform-card-text"><strong>Instagram Reels</strong><small>Hooks, captions & hashtags</small></span>
+            <span class="platform-check">✓</span>
+          </button>
+          <button class="platform-card youtube-card" type="button" data-platform="YouTube Shorts">
+            <span class="platform-art youtube-art"><img src="assets/youtube.svg" alt="YouTube logo"></span>
+            <span class="platform-card-text"><strong>YouTube Shorts</strong><small>Shorts-ready scripts & titles</small></span>
+            <span class="platform-check">✓</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="section-heading"><div><div class="eyebrow">THE CREATION ROOM</div><h2>Build your next Reel</h2><p>Tell us what you're creating. We'll shape it into content.</p></div><div class="step-pill"><span>01</span> CREATE <i>—</i> <span>02</span> COPY & POST</div></div>
+
+      <section class="workspace-grid">
+        <div class="panel input-panel">
+          <div class="panel-heading"><div class="panel-icon">✎</div><div><h3>Tell us your idea</h3><p>A little context makes a better script.</p></div></div>
+          <form id="generatorForm">
+            <label for="topic">What's your Reel about? <span class="required">*</span></label>
+            <textarea id="topic" rows="3" placeholder="e.g. 5 easy study habits that actually work..." required></textarea>
+            <div class="field-row">
+              <div class="field"><label for="platform">Platform</label><select id="platform"><option>Instagram Reels</option><option>YouTube Shorts</option><option>TikTok</option></select></div>
+              <div class="field"><label for="duration">Video length</label><select id="duration"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="tone">Content tone</label><select id="tone"><option value="Engaging">Engaging</option><option value="Funny">Funny</option><option value="Educational">Educational</option><option value="Motivational">Motivational</option><option value="Professional">Professional</option><option value="Storytelling">Storytelling</option></select></div>
+              <div class="field"><label for="language">Language</label><select id="language"><option value="English">English</option><option value="Telugu-English">Telugu-English</option><option value="Hindi-English">Hindi-English</option></select></div>
+            </div>
+            <label for="audience">Who is this Reel for? <span class="optional">OPTIONAL</span></label>
+            <input id="audience" type="text" placeholder="e.g. College students, beginners, fitness fans">
+            <button class="generate-btn" type="submit"><span>✦</span> Generate with Gemini <b>→</b></button>
+            <div class="form-note"><span>✧</span> Powered by Gemini AI · Fresh scripts for every topic</div>
+          </form>
+        </div>
+
+        <div class="panel output-panel" id="output">
+          <div class="output-head"><div class="panel-heading"><div class="panel-icon purple">✧</div><div><h3>Your script</h3><p>Ready for your camera roll.</p></div></div><span class="draft-badge" id="draftBadge">WAITING FOR IDEA</span></div>
+          <div class="empty-state" id="emptyState"><div class="empty-orb"><span>✦</span></div><h3>Your next Reel starts here</h3><p>Add a topic and hit generate. Your script will appear right here.</p><div class="empty-hint">✧ Tip: A specific topic makes a stronger hook.</div></div>
+          <div class="result hidden" id="result">
+            <div class="result-title"><span>✦</span><div><small>YOUR CREATOR SCRIPT</small><strong id="resultTopic">Your topic</strong></div></div>
+            <div class="script-block"><div class="script-label"><span class="label-dot hook"></span> THE HOOK <small>0–3 SEC</small></div><p id="hookText"></p></div>
+            <div class="script-block"><div class="script-label"><span class="label-dot body"></span> THE STORY <small id="bodyTiming">3–24 SEC</small></div><p id="bodyText"></p></div>
+            <div class="script-block"><div class="script-label"><span class="label-dot cta"></span> CALL TO ACTION <small>FINAL SEC</small></div><p id="ctaText"></p></div>
+            <div class="result-actions"><button class="copy-btn" id="copyScript">▣ Copy full script</button><button class="small-action" id="regenerate">↻ Regenerate</button></div>
+            <div class="extras">
+              <div class="extra-card"><div class="extra-title">✎ CAPTION <button data-copy="captionText">Copy</button></div><p id="captionText"></p></div>
+              <div class="extra-card"><div class="extra-title"># HASHTAGS <button data-copy="hashtagText">Copy</button></div><p id="hashtagText"></p></div>
+            </div>
+            <button class="save-btn" id="saveScript">♡ Save this script</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="ideas-section" id="ideas">
+        <div class="section-heading compact"><div><div class="eyebrow">NEED A LITTLE INSPIRATION?</div><h2>Pick an idea. Make it yours.</h2></div><button class="text-btn" id="randomIdea">Surprise me ↗</button></div>
+        <div class="idea-grid">
+          <button class="idea-card" data-idea="3 mistakes beginners make when learning a new skill"><span class="idea-emoji">🎯</span><span class="idea-category">EDUCATION</span><strong>3 mistakes beginners make</strong><small>Teach something useful in seconds.</small><span class="idea-arrow">↗</span></button>
+          <button class="idea-card" data-idea="A realistic day in my life as a college student"><span class="idea-emoji">☀️</span><span class="idea-category">LIFESTYLE</span><strong>A day in my life</strong><small>Share a relatable behind-the-scenes.</small><span class="idea-arrow">↗</span></button>
+          <button class="idea-card" data-idea="One simple productivity habit that changed my routine"><span class="idea-emoji">⚡</span><span class="idea-category">PRODUCTIVITY</span><strong>One habit that helps</strong><small>Make a small tip feel powerful.</small><span class="idea-arrow">↗</span></button>
+          <button class="idea-card" data-idea="Things I wish I knew before starting my fitness journey"><span class="idea-emoji">🌱</span><span class="idea-category">PERSONAL GROWTH</span><strong>Things I wish I knew</strong><small>Tell a story people can relate to.</small><span class="idea-arrow">↗</span></button>
+        </div>
+      </section>
+
+      <section class="saved-section" id="saved">
+        <div class="section-heading compact"><div><div class="eyebrow">YOUR CREATIVE LIBRARY</div><h2>Saved scripts</h2></div><span class="saved-count" id="savedCount">0 SAVED</span></div>
+        <div class="saved-list" id="savedList"><div class="saved-empty">No saved scripts yet. Generate one and save it here.</div></div>
+      </section>
+      <footer><a class="brand footer-brand" href="#"><span class="brand-mark">R<span>✦</span></span><span>ReelScript<span class="brand-ai">AI</span></span></a><span>Made for ideas that deserve to be seen. <b>✦</b></span><span>Frontend demo · 2026</span></footer>
+    </main>
+  </div>
+  <div class="auth-modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-modal">
+      <button class="auth-close" id="authClose" aria-label="Close login">×</button>
+      <div class="auth-modal-mark">R✦</div>
+      <h2 id="authTitle">Welcome to ReelScript</h2>
+      <p class="auth-subtitle" id="authSubtitle">Sign in to save and sync your scripts.</p>
+      <form id="authForm">
+        <label id="nameField" class="hidden">Name<input id="authName" type="text" autocomplete="name" placeholder="Your name"></label>
+        <label>Email<input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></label>
+        <button class="auth-submit" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <div class="auth-switch"><span id="authSwitchText">New to ReelScript?</span><button id="authSwitch" type="button">Create account</button></div>
+      <p class="auth-note">Your saved scripts are private to your account.</p>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+</body>
+</html>
